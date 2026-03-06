@@ -5,17 +5,15 @@ const API_URL = 'https://api.openweathermap.org/data/2.5/weather';
 // Function to fetch weather data
 function getWeather(city) {
     // Build the complete URL
-    const url = `${API_URL}?q=${city}&appid=${API_KEY}&units=metric`;
+   const url = `${BASE_URL}?q=${city}&appid=${API_KEY}&units=metric`;
     
     // Make API call using Axios
     axios.get(url)
         .then(function(response) {
-            // Success! We got the data
-            console.log('Weather Data:', response.data);
-            displayWeather(response.data);
+            console.log('Weather Data:', response.data); // Debugging
+            displayWeather(response.data); // Show weather
         })
         .catch(function(error) {
-            // Something went wrong
             console.error('Error fetching weather:', error);
             document.getElementById('weather-display').innerHTML = 
                 '<p class="loading">Could not fetch weather data. Please try again.</p>';
@@ -43,6 +41,16 @@ function displayWeather(data) {
     
     // Put it on the page
     document.getElementById('weather-display').innerHTML = weatherHTML;
+    // Add event listener to search button
+document.getElementById("search-btn").addEventListener("click", function() {
+    const city = document.getElementById("city-input").value.trim();
+    if (city) {
+        getWeather(city); // Fetch weather for entered city
+    } else {
+        document.getElementById('weather-display').innerHTML = 
+            '<p class="loading">Please enter a city name.</p>';
+    }
+});
 }
 
 // Call the function when page loads

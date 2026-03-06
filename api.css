@@ -83,6 +83,43 @@ h1 {
 .weather-icon {
     width: 100px;
     height: 100px;
+}/* Style for search section */
+.search-section {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px; /* space between input and button */
+    flex-wrap: wrap; /* ensures responsiveness on smaller screens */
+}
+
+/* Style for city input */
+#city-input {
+    flex: 1; /* take available space */
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 2px solid #ddd;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#city-input:focus {
+    outline: none;
+    border-color: #4a90e2; /* highlight color on focus */
+}
+
+/* Style for search button */
+#search-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #4a90e2, #007aff);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+#search-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
 }
 
 
