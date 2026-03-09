@@ -83,7 +83,8 @@ h1 {
 .weather-icon {
     width: 100px;
     height: 100px;
-}/* Style for search section */
+}
+/* Style for search section */
 .search-section {
     margin-bottom: 30px;
     display: flex;
@@ -121,5 +122,29 @@ h1 {
     transform: scale(1.05);
     opacity: 0.9;
 }
+#recent-searches {
+    margin-top: 20px;
+}
 
+.recent-btn {
+    margin: 5px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    background: #667eea;
+    color: white;
+    cursor: pointer;
+}
+
+.recent-btn:hover {
+    background: #4a5bd4;
+}
+
+.forecast-card{
+    background:white;
+    margin:10px;
+    padding:10px;
+    border-radius:10px;
+    display:inline-block;
+}
 

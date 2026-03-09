@@ -9,13 +9,26 @@ function WeatherApp() {
     this.forecastContainer = document.getElementById("forecast-container");
     this.cityInput = document.getElementById("city-input");
     this.searchBtn = document.getElementById("search-btn");
+    this.recentContainer = document.getElementById("recent-searches");
 
     this.init();
 }
 
 // Initialize App
 WeatherApp.prototype.init = function () {
+
     this.searchBtn.addEventListener("click", this.searchCity.bind(this));
+
+    // Load last searched city
+    const lastCity = localStorage.getItem("lastCity");
+
+    if (lastCity) {
+        this.getWeather(lastCity);
+    } else {
+        this.getWeather("London");
+    }
+
+    this.loadRecentSearches();
 };
 
 // Get City from Input
@@ -24,11 +37,54 @@ WeatherApp.prototype.searchCity = function () {
     const city = this.cityInput.value.trim();
 
     if (city) {
+
         this.getWeather(city);
+        this.saveCity(city);
+
+        this.cityInput.value = "";
+
     } else {
         this.weatherDisplay.innerHTML =
             '<p class="loading">Please enter a city name.</p>';
     }
+};
+
+// Save city to localStorage
+WeatherApp.prototype.saveCity = function (city) {
+
+    let cities = JSON.parse(localStorage.getItem("recentCities")) || [];
+
+    if (!cities.includes(city)) {
+        cities.unshift(city);
+    }
+
+    cities = cities.slice(0,5);
+
+    localStorage.setItem("recentCities", JSON.stringify(cities));
+    localStorage.setItem("lastCity", city);
+
+    this.loadRecentSearches();
+};
+
+// Load recent searches
+WeatherApp.prototype.loadRecentSearches = function () {
+
+    const cities = JSON.parse(localStorage.getItem("recentCities")) || [];
+
+    this.recentContainer.innerHTML = "";
+
+    cities.forEach(city => {
+
+        const btn = document.createElement("button");
+        btn.textContent = city;
+        btn.classList.add("recent-btn");
+
+        btn.addEventListener("click", () => {
+            this.getWeather(city);
+        });
+
+        this.recentContainer.appendChild(btn);
+    });
 };
 
 // Fetch Weather + Forecast
@@ -114,6 +170,3 @@ WeatherApp.prototype.displayForecast = function (data) {
 
 // Start App
 const app = new WeatherApp();
-
-// Default Weather when page loads
-app.getWeather("London");
